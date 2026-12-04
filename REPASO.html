@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi repaso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* Una sola columna centrada, pensada para tablet en vertical u horizontal. Botones grandes (mín. 56px). */
+:root{
+  --fondo:#f1f0fc; --tinta:#231c45; --suave:#574682; --linea:#dfd9f3; --blanco:#fff;
+  --morado:#39256c; --accion:#523290; --foco:#8852dd;
+  --bien:#1f7a4c; --bien-fondo:#e0f6e8; --mal:#b3261e; --mal-fondo:#fde4e1; --pista:#fff2cf;
+  --estrella:#f2b705;
+  --mates:#523290; --lengua:#c2410c; --naturales:#2f7d32; --sociales:#0e6f8a; --ingles:#b8336a; --otra:#5b5b7a;
+  --letra:"Andika","Trebuchet MS",system-ui,sans-serif;
+  --titulo:"Fredoka","Andika","Trebuchet MS",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--tinta);font:1.15rem/1.5 var(--letra)}
+main{max-width:780px;margin:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--titulo);letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--foco);outline-offset:3px}
+.btn{min-height:56px;border:3px solid var(--linea);border-radius:18px;background:var(--blanco);padding:10px 18px;font-weight:700;color:var(--morado)}
+.btn.principal{background:var(--accion);border-color:var(--accion);color:var(--blanco)}
+.btn:disabled{opacity:.45;cursor:default}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.volver{min-height:48px;border:0;background:none;font-weight:700;color:var(--suave);padding:6px 4px;font-size:1.05rem}
+.cabecera{background:var(--morado);color:var(--blanco);border-radius:26px;padding:26px 28px;margin-bottom:20px;position:relative;overflow:hidden}
+.cabecera h1{font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.05}
+.cabecera p{margin-top:8px;font-size:1.2rem;opacity:.9}
+.cabecera::after{content:"Aa  + −";position:absolute;right:20px;bottom:-22px;font:700 96px/1 var(--titulo);color:#ffffff14;pointer-events:none;white-space:nowrap}
+
+/* Portada: asignaturas */
+.asignaturas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.asig{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:0;border-radius:24px;padding:22px;color:var(--blanco);min-height:150px;background:var(--c)}
+.asig .icono{font:700 2.4rem/1 var(--titulo);opacity:.9}
+.asig h2{font-size:1.7rem}
+.asig span{font-size:1rem;opacity:.95}
+
+/* Lista de temas */
+.temas{display:flex;flex-direction:column;gap:12px}
+.tema{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;background:var(--blanco);border:3px solid var(--linea);border-left:10px solid var(--c);border-radius:20px;padding:16px 18px}
+.tema h3{font-size:1.35rem}
+.tema .fecha{color:var(--suave);font-size:1rem}
+.tema.pasado{opacity:.6}
+.estrellas{font-size:1.5rem;color:var(--estrella);white-space:nowrap;letter-spacing:2px}
+.estrellas .vacia{color:var(--linea)}
+.etiqueta{display:inline-block;font-size:.9rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--pista);color:var(--tinta)}
+.vacio{background:var(--blanco);border-radius:20px;padding:22px;color:var(--suave)}
+
+/* Ficha del tema */
+.ficha{background:var(--blanco);border:1px solid var(--linea);border-radius:24px;padding:clamp(18px,5vw,32px);display:flex;flex-direction:column;gap:16px}
+.ficha h2{font-size:2rem}
+.historial{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-size:1rem;color:var(--suave)}
+.historial li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linea);padding-top:6px;font-variant-numeric:tabular-nums}
+
+/* Juego */
+.progreso{display:flex;gap:6px;margin-bottom:14px}
+.progreso i{flex:1;height:12px;border-radius:6px;background:var(--linea)}
+.progreso i.hecho{background:var(--bien)}
+.progreso i.actual{background:var(--foco)}
+.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:24px;padding:clamp(18px,5vw,32px);display:flex;flex-direction:column;gap:16px}
+.titulo-ej{color:var(--suave);font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.06em}
+.pregunta{font-size:clamp(1.35rem,4vw,1.7rem);font-weight:700;line-height:1.35}
+.historia{font-size:1.25rem}
+.hueco{display:inline-block;min-width:3.5em;border-bottom:4px solid var(--foco);text-align:center;color:var(--foco)}
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opcion{min-height:64px;border:3px solid var(--linea);border-radius:18px;background:var(--blanco);font-size:1.3rem;font-weight:700;padding:10px 16px;text-align:left}
+.opcion.bien{background:var(--bien-fondo);border-color:var(--bien);color:var(--bien)}
+.opcion.mal{background:var(--mal-fondo);border-color:var(--mal);color:var(--mal)}
+.opcion.elegida{background:#e8ddff;border-color:#6844b4}
+.grupo h3{font-size:1.1rem;color:var(--suave);margin-bottom:8px;font-family:var(--letra)}
+.parejas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.parejas .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.parejas .opcion{font-size:1.15rem;text-align:center}
+.pantalla{font:700 2.4rem/1 var(--titulo);border:3px solid #c0b2e0;border-radius:18px;padding:12px 18px;min-height:70px;min-width:8rem;background:var(--blanco);font-variant-numeric:tabular-nums;display:flex;align-items:center}
+.teclado{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:440px}
+.teclado button{min-height:60px;border:3px solid var(--linea);border-radius:16px;background:var(--blanco);font:700 1.6rem/1 var(--titulo);color:var(--morado)}
+.aviso{padding:14px 16px;border-radius:16px;font-size:1.15rem}
+.aviso:empty{display:none}
+.aviso.pista{background:var(--pista)}
+.aviso.bien{background:var(--bien-fondo);color:var(--bien);font-weight:700}
+.aviso.mal{background:var(--mal-fondo);color:var(--mal)}
+.leer{min-height:48px;border:3px solid var(--linea);border-radius:999px;background:var(--blanco);padding:4px 14px;font-weight:700;color:var(--suave);font-size:1rem}
+
+/* Final */
+.final{text-align:center;align-items:center}
+.final .grandes{font-size:4rem;color:var(--estrella);letter-spacing:8px}
+.final .grandes .vacia{color:var(--linea)}
+
+@keyframes temblor{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tiembla{animation:temblor .25s 2}
+@media (prefers-reduced-motion:reduce){.tiembla{animation:none}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+
+<script>
+/* =====================================================================
+   CONTENIDOS
+   Cada tema: id único, asignatura, titulo, examen (AAAA-MM-DD o null),
+   anadido (AAAA-MM-DD) y la lista de ejercicios.
+   Tipos de ejercicio:
+   - test:     {t:'test', q, opciones:[...], ok:índice, pista?, explica?}
+               (pon ___ en q para mostrar un hueco)
+   - vf:       {t:'vf', q, ok:true|false, pista?, explica?}
+   - parejas:  {t:'parejas', q, pares:[['a','b'],...]}
+   - numero:   {t:'numero', q, ok:número, pista?}
+   - problema: {t:'problema', titulo, historia, q, a, b, op:'+'|'−',
+                pista, solucion, tipo?:'Faltan'|'Sobran'}
+   ===================================================================== */
+const ASIGNATURAS={
+  mates:{nombre:'Mates',icono:'+ −',color:'var(--mates)'},
+  lengua:{nombre:'Lengua',icono:'Aa',color:'var(--lengua)'},
+  naturales:{nombre:'Naturales',icono:'✿',color:'var(--naturales)'},
+  sociales:{nombre:'Sociales',icono:'⌂',color:'var(--sociales)'},
+  ingles:{nombre:'Inglés',icono:'Hi',color:'var(--ingles)'},
+  otra:{nombre:'Otras',icono:'★',color:'var(--otra)'}
+};
+
+const TEMAS=[
+{
+  id:'mates-problemas-suma-resta',asignatura:'mates',titulo:'Problemas de sumar y restar',examen:null,anadido:'2026-12-01',
+  ejercicios:[
+   {t:'problema',titulo:'Botellas vacías',historia:'En la nevera hay 16 botellas. Siete están llenas y las demás están vacías.',q:'¿Cuántas botellas vacías hay?',a:16,b:7,op:'−',pista:'Quita del total las botellas llenas.',solucion:'Hay 9 botellas vacías.'},
+   {t:'problema',titulo:'Botellas llenas',historia:'En la nevera hay 16 botellas y 5 están vacías.',q:'¿Cuántas botellas llenas hay?',a:16,b:5,op:'−',pista:'Quita del total las botellas vacías.',solucion:'Hay 11 botellas llenas.'},
+   {t:'problema',titulo:'Leche y zumo',historia:'En la nevera hay 16 botellas de leche y 4 de zumo.',q:'¿Cuántas botellas hay en total?',a:16,b:4,op:'+',pista:'Junta los dos grupos de botellas.',solucion:'Hay 20 botellas.'},
+   {t:'problema',titulo:'Partido de rugby',historia:'Dos jugadores consiguieron 38 puntos entre los dos. Uno consiguió 23.',q:'¿Cuántos puntos consiguió el otro?',a:38,b:23,op:'−',pista:'De los puntos totales, quita los del primer jugador.',solucion:'El otro jugador consiguió 15 puntos.'},
+   {t:'problema',titulo:'En el teatro',historia:'En una obra actuaban 17 niños y niñas. Nueve eran niñas.',q:'¿Cuántos niños actuaban?',a:17,b:9,op:'−',pista:'Del total de participantes, quita las 9 niñas.',solucion:'Actuaban 8 niños.'},
+   {t:'problema',titulo:'Manzanas para la macedonia',historia:'Hay 7 manzanas y se usan 4 para la macedonia.',q:'¿Cuántas manzanas quedan?',a:7,b:4,op:'−',pista:'Empieza con las manzanas que hay y quita las que se usan.',solucion:'Sobran 3 manzanas.',tipo:'Sobran'},
+   {t:'problema',titulo:'Ciruelas para la macedonia',historia:'Hay 3 ciruelas y hacen falta 4 para la macedonia.',q:'¿Cuántas ciruelas hay que conseguir?',a:4,b:3,op:'−',pista:'Compara las 4 que hacen falta con las 3 que ya hay.',solucion:'Falta 1 ciruela.',tipo:'Faltan'},
+   {t:'problema',titulo:'Colección de animales',historia:'Una colección tiene 93 figuritas. Ya tienes 29.',q:'¿Cuántas figuritas necesitas para completar la colección?',a:93,b:29,op:'−',pista:'Quita del total de la colección las que ya tienes.',solucion:'Faltan 64 figuritas.',tipo:'Faltan'},
+   {t:'problema',titulo:'Un collar de bolitas',historia:'Tienes 50 bolitas y usas 34 para hacer un collar.',q:'¿Cuántas bolitas quedan?',a:50,b:34,op:'−',pista:'Quita las bolitas que usas de las que tenías al principio.',solucion:'Sobran 16 bolitas.',tipo:'Sobran'},
+   {t:'problema',titulo:'Ahorrar para unos patines',historia:'Unos patines cuestan 98 euros. Ya tienes 75 euros ahorrados.',q:'¿Cuál es la diferencia entre el precio y tus ahorros?',a:98,b:75,op:'−',pista:'Compara lo que cuestan con lo que ya tienes.',solucion:'Faltan 23 euros.',tipo:'Faltan'},
+   {t:'problema',titulo:'Llegan espectadores',historia:'En un torneo de tenis había 45 espectadores. Luego llegaron 12 más.',q:'¿Cuántos espectadores hay ahora?',a:45,b:12,op:'+',pista:'«Llegaron» indica que ahora hay más espectadores.',solucion:'Ahora hay 57 espectadores.'},
+   {t:'problema',titulo:'Se van espectadores',historia:'En un torneo de tenis había 45 espectadores. Luego se fueron 12.',q:'¿Cuántos espectadores quedan?',a:45,b:12,op:'−',pista:'«Se fueron» indica que ahora hay menos espectadores.',solucion:'Quedan 33 espectadores.'},
+   {t:'problema',titulo:'La carrera del cole',historia:'En una carrera, 57 personas del cole ya han cruzado la meta y 126 siguen corriendo.',q:'¿Cuántas personas del cole participan en total?',a:126,b:57,op:'+',pista:'Cuenta a quienes siguen corriendo y también a quienes ya han terminado.',solucion:'Participan 183 personas.'}
+  ]
+}
+/* ---- Fin de contenidos. Los temas nuevos se añaden arriba de esta línea. ---- */
+];
+</script>
+
+<script>
+/* ===================== APP (no hace falta tocar) ===================== */
+const POR_RONDA=10;
+const CLAVE='mi-repaso-v1';
+const app=document.getElementById('app');
+const hoy=new Date().toISOString().slice(0,10);
+
+let datos={intentos:{}};
+try{datos=JSON.parse(localStorage.getItem(CLAVE))||datos;}catch(e){}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(datos));}catch(e){}}
+
+const el=(tag,attrs={},...hijos)=>{
+  const n=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs)){
+    if(k==='on')n.onclick=v;else if(k==='class')n.className=v;else if(k==='style')n.style.cssText=v;else n.setAttribute(k,v);
+  }
+  hijos.flat().forEach(h=>h!=null&&n.append(h));
+  return n;
+};
+const mezclar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fechaBonita=f=>new Date(f+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const fechaCorta=f=>new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+function estrellas(n,clase='estrellas'){
+  return el('span',{class:clase,'aria-label':n+' de 3 estrellas'},...[0,1,2].map(i=>el('span',{class:i<n?'':'vacia'},'★')));
+}
+const mejor=id=>(datos.intentos[id]||[]).reduce((m,x)=>Math.max(m,x.estrellas),0);
+
+/* Leer en voz alta (si la tablet lo permite) */
+const puedeLeer='speechSynthesis' in window;
+function leer(texto){
+  if(!puedeLeer)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texto);u.lang='es-ES';u.rate=.9;
+  speechSynthesis.speak(u);
+}
+const botonLeer=texto=>puedeLeer?el('button',{class:'leer',on:()=>leer(texto)},'🔊 Escuchar'):null;
+
+function pintar(...nodos){app.replaceChildren(...nodos);window.scrollTo(0,0);}
+
+/* ---------- Portada ---------- */
+function portada(){
+  const usadas=Object.keys(ASIGNATURAS).filter(k=>TEMAS.some(t=>t.asignatura===k));
+  pintar(
+    el('header',{class:'cabecera'},el('h1',{},'Mi repaso'),el('p',{},'Elige una asignatura para empezar.')),
+    usadas.length?el('div',{class:'asignaturas'},usadas.map(k=>{
+      const a=ASIGNATURAS[k],n=TEMAS.filter(t=>t.asignatura===k).length;
+      return el('button',{class:'asig',style:'--c:'+a.color,on:()=>listaTemas(k)},
+        el('span',{class:'icono','aria-hidden':'true'},a.icono),el('h2',{},a.nombre),el('span',{},n+(n===1?' tema':' temas')));
+    })):el('p',{class:'vacio'},'Todavía no hay temas.')
+  );
+}
+
+/* ---------- Temas de una asignatura, por fecha de examen ---------- */
+function listaTemas(k){
+  const a=ASIGNATURAS[k];
+  // Orden: próximos exámenes (el más cercano primero), luego sin fecha, luego pasados (el más reciente primero)
+  const grupo=t=>!t.examen?1:t.examen>=hoy?0:2;
+  const temas=TEMAS.filter(t=>t.asignatura===k).sort((x,y)=>{
+    const gx=grupo(x),gy=grupo(y);if(gx!==gy)return gx-gy;
+    const fx=x.examen||x.anadido,fy=y.examen||y.anadido;
+    return gx===0?fx.localeCompare(fy):fy.localeCompare(fx);
+  });
+  pintar(
+    el('div',{class:'barra'},el('button',{class:'volver',on:portada},'← Asignaturas')),
+    el('header',{class:'cabecera',style:'background:'+a.color},el('h1',{},a.nombre),el('p',{},'Elige el tema que quieres repasar.')),
+    el('div',{class:'temas'},temas.map(t=>{
+      const pasado=t.examen&&t.examen<hoy;
+      const fecha=t.examen?(t.examen===hoy?'¡El examen es hoy!':(pasado?'Examen pasado: ':'Examen: ')+fechaBonita(t.examen)):'Sin fecha de examen';
+      return el('button',{class:'tema'+(pasado?' pasado':''),style:'--c:'+a.color,on:()=>fichaTema(t)},
+        el('div',{},el('h3',{},t.titulo),el('p',{class:'fecha'},fecha+' · '+t.ejercicios.length+' ejercicios')),
+        estrellas(mejor(t.id)));
+    }))
+  );
+}
+
+/* ---------- Ficha del tema con sus intentos ---------- */
+function fichaTema(t){
+  const intentos=(datos.intentos[t.id]||[]).slice(-5).reverse();
+  pintar(
+    el('div',{class:'barra'},el('button',{class:'volver',on:()=>listaTemas(t.asignatura)},'← '+ASIGNATURAS[t.asignatura].nombre)),
+    el('section',{class:'ficha'},
+      el('h2',{},t.titulo),
+      el('p',{},t.examen?'Examen: '+fechaBonita(t.examen):'Sin fecha de examen'),
+      el('p',{},'Vas a hacer '+Math.min(POR_RONDA,t.ejercicios.length)+' ejercicios. Puedes pedir pistas siempre que quieras.'),
+      el('div',{class:'fila'},el('button',{class:'btn principal',on:()=>jugar(t)},'¡Empezar!')),
+      intentos.length?el('div',{},el('h3',{style:'font-size:1.1rem;margin-bottom:6px'},'Últimas veces'),
+        el('ul',{class:'historial'},intentos.map(x=>el('li',{},el('span',{},fechaCorta(x.fecha)),el('span',{},x.ok+' de '+x.total+' a la primera'),estrellas(x.estrellas))))):null
+    )
+  );
+}
+
+/* ---------- Ronda de ejercicios ---------- */
+function jugar(t){
+  const ronda=mezclar(t.ejercicios).slice(0,POR_RONDA);
+  let i=0,aciertos=0;
+  const siguiente=()=>{i++;i<ronda.length?mostrar():final();};
+  function mostrar(){
+    const ej=ronda[i];
+    const progreso=el('div',{class:'progreso','aria-label':'Ejercicio '+(i+1)+' de '+ronda.length},ronda.map((_,j)=>el('i',{class:j<i?'hecho':j===i?'actual':''})));
+    const tarjeta=el('section',{class:'tarjeta'});
+    pintar(
+      el('div',{class:'barra'},el('button',{class:'volver',on:()=>fichaTema(t)},'← Salir'),el('span',{class:'etiqueta'},(i+1)+' de '+ronda.length)),
+      progreso,tarjeta);
+    const fin=primera=>{if(primera)aciertos++;};
+    (TIPOS[ej.t]||TIPOS.test)(ej,tarjeta,fin,siguiente);
+  }
+  function final(){
+    const total=ronda.length,pct=aciertos/total,n=pct>=.9?3:pct>=.6?2:1;
+    (datos.intentos[t.id]=datos.intentos[t.id]||[]).push({fecha:hoy,ok:aciertos,total,estrellas:n});guardar();
+    const frase=n===3?'¡Lo has bordado!':n===2?'¡Muy bien! Ya casi lo tienes.':'¡Buen trabajo! Si lo repites, saldrá mejor.';
+    pintar(el('section',{class:'tarjeta final'},
+      estrellas(n,'grandes'),el('h2',{style:'font-size:2rem'},frase),
+      el('p',{},aciertos+' de '+total+' a la primera.'),
+      el('div',{class:'fila',style:'justify-content:center'},
+        el('button',{class:'btn principal',on:()=>jugar(t)},'Otra vez'),
+        el('button',{class:'btn',on:()=>listaTemas(t.asignatura)},'Otros temas'))));
+  }
+  mostrar();
+}
+
+/* Partes comunes de cada ejercicio */
+function pie(tarjeta,ej){
+  const aviso=el('p',{class:'aviso',role:'status'});
+  const pista=el('p',{class:'aviso pista'});
+  const btnPista=ej.pista?el('button',{class:'btn',on:()=>{pista.textContent=pista.textContent?'':'Pista: '+ej.pista;}},'Dame una pista'):null;
+  const btnSeguir=el('button',{class:'btn principal',hidden:''},'Siguiente');
+  const acciones=el('div',{class:'fila'},btnPista,btnSeguir);
+  tarjeta.append(pista,aviso,acciones);
+  return {aviso,pista,acciones,btnSeguir,btnPista};
+}
+function textoConHueco(q){
+  const partes=q.split('___');
+  return partes.flatMap((p,k)=>k?[el('span',{class:'hueco'},'?'),p]:[p]);
+}
+const animoMal=['Casi. Prueba otra vez.','Esa no es. ¡Tú puedes!','Vuelve a leerlo despacio.'];
+const animoBien=['¡Muy bien!','¡Correcto!','¡Genial!','¡Eso es!'];
+const al=a=>a[Math.floor(Math.random()*a.length)];
+function tiembla(n){n.classList.remove('tiembla');void n.offsetWidth;n.classList.add('tiembla');}
+
+/* Teclado numérico grande */
+function teclado(max=4){
+  let valor='';
+  const pantalla=el('div',{class:'pantalla','aria-label':'Tu respuesta'},' ');
+  const pon=()=>pantalla.textContent=valor||' ';
+  const t=el('div',{class:'teclado'},
+    ['1','2','3','4','5','6','7','8','9','0'].map(d=>el('button',{on:()=>{if(valor.length<max){valor+=d;pon();}}},d)));
+  const borrar=el('button',{class:'btn',on:()=>{valor=valor.slice(0,-1);pon();}},'⌫ Borrar');
+  return {nodo:el('div',{style:'display:flex;flex-direction:column;gap:10px'},el('div',{class:'fila'},pantalla,borrar),t),
+    valor:()=>valor,bloquear:()=>t.querySelectorAll('button').forEach(b=>b.disabled=true)};
+}
+
+const TIPOS={
+  test(ej,tarjeta,fin,siguiente,opciones){
+    let fallos=0;
+    const ops=opciones||mezclar(ej.opciones.map((o,k)=>({texto:o,ok:k===ej.ok})));
+    tarjeta.append(el('div',{class:'fila',style:'justify-content:space-between'},el('span',{class:'titulo-ej'},ej.t==='vf'?'Verdadero o falso':'Elige la respuesta'),botonLeer(ej.q.replace(/___/g,'…'))),
+      el('p',{class:'pregunta'},...textoConHueco(ej.q)));
+    const caja=el('div',{class:'opciones'});tarjeta.append(caja);
+    const p=pie(tarjeta,ej);
+    ops.forEach(o=>{
+      const b=el('button',{class:'opcion'},o.texto);
+      b.onclick=()=>{
+        if(o.ok){
+          b.classList.add('bien');caja.querySelectorAll('button').forEach(x=>x.disabled=true);
+          p.aviso.className='aviso bien';p.aviso.textContent=al(animoBien)+(ej.explica?' '+ej.explica:'');
+          fin(fallos===0);p.btnSeguir.hidden=false;p.btnSeguir.onclick=siguiente;p.btnSeguir.focus();
+          if(p.btnPista)p.btnPista.hidden=true;
+        }else{
+          fallos++;b.classList.add('mal');b.disabled=true;tiembla(b);
+          p.aviso.className='aviso mal';p.aviso.textContent=al(animoMal);
+          if(ej.pista&&!p.pista.textContent)p.pista.textContent='Pista: '+ej.pista;
+        }
+      };
+      caja.append(b);
+    });
+  },
+  vf(ej,tarjeta,fin,siguiente){
+    TIPOS.test(ej,tarjeta,fin,siguiente,[{texto:'Verdadero',ok:ej.ok===true},{texto:'Falso',ok:ej.ok===false}]);
+  },
+  parejas(ej,tarjeta,fin,siguiente){
+    let fallos=0,elegida=null,hechas=0;
+    tarjeta.append(el('div',{class:'fila',style:'justify-content:space-between'},el('span',{class:'titulo-ej'},'Une las parejas'),botonLeer(ej.q)),el('p',{class:'pregunta'},ej.q));
+    const izq=el('div',{class:'col'}),der=el('div',{class:'col'});
+    tarjeta.append(el('div',{class:'parejas'},izq,der));
+    const p=pie(tarjeta,ej);
+    const marca=(b)=>{b.classList.add('bien');b.disabled=true;b.classList.remove('elegida');};
+    mezclar(ej.pares.map((x,k)=>({t:x[0],k}))).forEach(o=>{
+      const b=el('button',{class:'opcion'},o.t);b.dataset.k=o.k;
+      b.onclick=()=>{izq.querySelectorAll('.elegida').forEach(x=>x.classList.remove('elegida'));b.classList.add('elegida');elegida=b;};
+      izq.append(b);
+    });
+    mezclar(ej.pares.map((x,k)=>({t:x[1],k}))).forEach(o=>{
+      const b=el('button',{class:'opcion'},o.t);
+      b.onclick=()=>{
+        if(!elegida){p.aviso.className='aviso mal';p.aviso.textContent='Primero toca una palabra de la izquierda.';return;}
+        if(elegida.dataset.k==String(o.k)){
+          marca(elegida);marca(b);elegida=null;hechas++;p.aviso.textContent='';
+          if(hechas===ej.pares.length){p.aviso.className='aviso bien';p.aviso.textContent=al(animoBien);fin(fallos===0);p.btnSeguir.hidden=false;p.btnSeguir.onclick=siguiente;}
+        }else{fallos++;tiembla(b);p.aviso.className='aviso mal';p.aviso.textContent=al(animoMal);}
+      };
+      der.append(b);
+    });
+  },
+  numero(ej,tarjeta,fin,siguiente){
+    let fallos=0;
+    tarjeta.append(el('div',{class:'fila',style:'justify-content:space-between'},el('span',{class:'titulo-ej'},'Escribe el número'),botonLeer(ej.q)),el('p',{class:'pregunta'},...textoConHueco(ej.q)));
+    const tk=teclado();tarjeta.append(tk.nodo);
+    const p=pie(tarjeta,ej);
+    const comprobar=el('button',{class:'btn principal'},'Comprobar');p.acciones.prepend(comprobar);
+    comprobar.onclick=()=>{
+      if(!tk.valor()){p.aviso.className='aviso mal';p.aviso.textContent='Escribe tu respuesta con los números.';return;}
+      if(Number(tk.valor())===ej.ok){
+        tk.bloquear();comprobar.hidden=true;p.aviso.className='aviso bien';p.aviso.textContent=al(animoBien)+(ej.explica?' '+ej.explica:'');
+        if(p.btnPista)p.btnPista.hidden=true;fin(fallos===0);p.btnSeguir.hidden=false;p.btnSeguir.onclick=siguiente;
+      }else{fallos++;p.aviso.className='aviso mal';p.aviso.textContent=al(animoMal);}
+    };
+  },
+  problema(ej,tarjeta,fin,siguiente){
+    let fallos=0,tipo='',op='';
+    const resultado=ej.op==='+'?ej.a+ej.b:ej.a-ej.b;
+    tarjeta.append(
+      el('div',{class:'fila',style:'justify-content:space-between'},el('span',{class:'titulo-ej'},'Problema'),botonLeer(ej.historia+' '+ej.q)),
+      el('h2',{style:'font-size:1.7rem'},ej.titulo),el('p',{class:'historia'},ej.historia),el('p',{class:'pregunta'},ej.q));
+    const grupo=(titulo,lista,alElegir)=>{
+      const c=el('div',{class:'opciones'});
+      lista.forEach(([valor,texto])=>{const b=el('button',{class:'opcion'},texto);b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.classList.toggle('elegida',x===b));alElegir(valor);};c.append(b);});
+      return el('div',{class:'grupo'},el('h3',{},titulo),c);
+    };
+    if(ej.tipo)tarjeta.append(grupo('1. ¿Faltan o sobran?',[['Faltan','Faltan'],['Sobran','Sobran']],v=>tipo=v));
+    tarjeta.append(grupo((ej.tipo?'2. ':'1. ')+'¿Qué operación necesitas?',[['+','Sumar: '+ej.a+' + '+ej.b],['−','Restar: '+ej.a+' − '+ej.b]],v=>op=v));
+    const tk=teclado();
+    tarjeta.append(el('div',{class:'grupo'},el('h3',{},(ej.tipo?'3. ':'2. ')+'Tu resultado'),tk.nodo));
+    const p=pie(tarjeta,ej);
+    const comprobar=el('button',{class:'btn principal'},'Comprobar');p.acciones.prepend(comprobar);
+    comprobar.onclick=()=>{
+      let m='';
+      if(ej.tipo&&!tipo)m='Elige si faltan o sobran.';
+      else if(ej.tipo&&tipo!==ej.tipo)m='Compara lo que tienes con lo que necesitas o usas.';
+      else if(!op)m='Elige sumar o restar.';
+      else if(op!==ej.op)m='Revisa la operación. Puedes pedir una pista.';
+      else if(!tk.valor())m='Escribe el resultado con los números.';
+      else if(Number(tk.valor())!==resultado)m='La operación es correcta. Revisa la cuenta.';
+      if(m){
+        if(!(m.startsWith('Elige')||m.startsWith('Escribe')))fallos++;
+        p.aviso.className='aviso mal';p.aviso.textContent=m;return;
+      }
+      tk.bloquear();tarjeta.querySelectorAll('.opciones button').forEach(b=>b.disabled=true);comprobar.hidden=true;
+      p.aviso.className='aviso bien';p.aviso.textContent='¡Correcto! '+ej.a+' '+ej.op+' '+ej.b+' = '+resultado+'. '+ej.solucion;
+      if(p.btnPista)p.btnPista.hidden=true;fin(fallos===0);p.btnSeguir.hidden=false;p.btnSeguir.onclick=siguiente;
+    };
+  }
+};
+
+portada();
+</script>
+</body>
+</html>
