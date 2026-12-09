@@ -90,6 +90,26 @@ button:focus-visible{outline:4px solid var(--foco);outline-offset:3px}
 .final .grandes{font-size:4rem;color:var(--estrella);letter-spacing:8px}
 .final .grandes .vacia{color:var(--linea)}
 
+/* Cuerpo humano: figuras para tocar y escribir */
+.figura{display:block;width:100%;height:auto;max-height:60vh;margin:0 auto;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.figura [data-parte]{cursor:pointer}
+.figura.esq{--h:#f3ead3;--ho:#5b4a3a}
+.figura.mus{--h:#c75a4f;--ho:#6e2620}
+.figura .f{fill:var(--h);stroke:var(--ho);stroke-width:1.4}
+.figura .s{stroke:var(--h);fill:none}
+.figura .o{stroke:var(--ho);fill:none}
+.figura .hit{fill:transparent;stroke:transparent;pointer-events:all}
+.figura .j{fill:transparent;stroke:none}
+.figura .brilla .f{fill:#ffcf33}.figura .brilla .s{stroke:#ffcf33}.figura .brilla .j{fill:#ffcf33;stroke:var(--ho);stroke-width:1.5}
+.figura .brilla{animation:brillo 1.1s ease-in-out infinite}
+.figura .bien .f{fill:#6fcf8f}.figura .bien .s{stroke:#6fcf8f}.figura .bien .j{fill:#6fcf8f;stroke:var(--ho);stroke-width:1.5}
+.figura .bien{animation:none}
+.figura .fallo .f{fill:#f08a80}.figura .fallo .s{stroke:#f08a80}.figura .fallo .j{fill:#f08a80}
+.figura.foco [data-parte]:not(.brilla):not(.bien){opacity:.5}
+@keyframes brillo{50%{opacity:.55}}
+.escribe{width:100%;font:700 2.2rem/1.2 var(--letra);min-height:90px;padding:14px 18px;border:3px dashed #a493d6;border-radius:18px;background:repeating-linear-gradient(transparent 0 58px,#e6e0f7 58px 60px);color:var(--tinta)}
+.escribe:focus{outline:4px solid var(--foco);outline-offset:3px;border-style:solid}
+@media (prefers-reduced-motion:reduce){.figura .brilla{animation:none}}
 @keyframes temblor{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .tiembla{animation:temblor .25s 2}
 @media (prefers-reduced-motion:reduce){.tiembla{animation:none}}
@@ -136,6 +156,33 @@ const TEMAS=[
    {t:'problema',titulo:'Llegan espectadores',historia:'En un torneo de tenis había 45 espectadores. Luego llegaron 12 más.',q:'¿Cuántos espectadores hay ahora?',a:45,b:12,op:'+',pista:'«Llegaron» indica que ahora hay más espectadores.',solucion:'Ahora hay 57 espectadores.'},
    {t:'problema',titulo:'Se van espectadores',historia:'En un torneo de tenis había 45 espectadores. Luego se fueron 12.',q:'¿Cuántos espectadores quedan?',a:45,b:12,op:'−',pista:'«Se fueron» indica que ahora hay menos espectadores.',solucion:'Quedan 33 espectadores.'},
    {t:'problema',titulo:'La carrera del cole',historia:'En una carrera, 57 personas del cole ya han cruzado la meta y 126 siguen corriendo.',q:'¿Cuántas personas del cole participan en total?',a:126,b:57,op:'+',pista:'Cuenta a quienes siguen corriendo y también a quienes ya han terminado.',solucion:'Participan 183 personas.'}
+  ]
+},{
+  id:'nat-huesos',asignatura:'naturales',titulo:'Los huesos',examen:null,anadido:'2026-12-09',cuerpo:'esqueleto',
+  ejercicios:[
+   {t:'hueco',q:'En el interior de nuestro cuerpo se encuentran los ___.',ok:['huesos']},
+   {t:'hueco',q:'Los huesos son rígidos y ___.',ok:['duros']},
+   {t:'hueco',q:'Los huesos se unen entre sí en las ___.',ok:['articulaciones']},
+   {t:'hueco',q:'El conjunto de todos los huesos forma el ___.',ok:['esqueleto']},
+   {t:'hueco',q:'El esqueleto sostiene el ___ de nuestro cuerpo.',ok:['peso']},
+   {t:'hueco',q:'El esqueleto protege el cerebro y el ___.',ok:['corazon']}
+  ]
+},{
+  id:'nat-musculos',asignatura:'naturales',titulo:'Los músculos',examen:null,anadido:'2026-12-09',cuerpo:'musculos',
+  ejercicios:[
+   {t:'hueco',q:'Los músculos se encuentran bajo la ___.',ok:['piel']},
+   {t:'hueco',q:'Los músculos recubren el esqueleto y dan ___ a nuestro cuerpo.',ok:['forma']},
+   {t:'hueco',q:'Los músculos son blandos y ___.',ok:['flexibles','flexible']},
+   {t:'hueco',q:'Los músculos tiran de los ___ y así movemos el cuerpo.',ok:['huesos']},
+   {t:'hueco',q:'El músculo que se mueve en tu boca al hablar y masticar es la ___.',ok:['lengua']},
+   {t:'hueco',q:'Los músculos de la ___ nos dejan hacer muecas.',ok:['cara']}
+  ]
+},{
+  id:'nat-articulaciones',asignatura:'naturales',titulo:'Las articulaciones',examen:null,anadido:'2026-12-09',cuerpo:'articulaciones',
+  ejercicios:[
+   {t:'hueco',q:'Las articulaciones son lugares donde se unen dos o más ___.',ok:['huesos']},
+   {t:'hueco',q:'Las articulaciones nos permiten ___.',ok:['movernos','doblarnos','mover','doblar']},
+   {t:'hueco',q:'Los huesos se unen entre sí en las ___.',ok:['articulaciones']}
   ]
 }
 /* ---- Fin de contenidos. Los temas nuevos se añaden arriba de esta línea. ---- */
@@ -211,7 +258,7 @@ function listaTemas(k){
       const pasado=t.examen&&t.examen<hoy;
       const fecha=t.examen?(t.examen===hoy?'¡El examen es hoy!':(pasado?'Examen pasado: ':'Examen: ')+fechaBonita(t.examen)):'Sin fecha de examen';
       return el('button',{class:'tema'+(pasado?' pasado':''),style:'--c:'+a.color,on:()=>fichaTema(t)},
-        el('div',{},el('h3',{},t.titulo),el('p',{class:'fecha'},fecha+' · '+t.ejercicios.length+' ejercicios')),
+        el('div',{},el('h3',{},t.titulo),el('p',{class:'fecha'},fecha+' · '+(t.cuerpo?Object.keys(FIGURAS[t.cuerpo].partes).length+' '+FIGURAS[t.cuerpo].plural:t.ejercicios.length+' ejercicios'))),
         estrellas(mejor(t.id)));
     }))
   );
@@ -225,7 +272,7 @@ function fichaTema(t){
     el('section',{class:'ficha'},
       el('h2',{},t.titulo),
       el('p',{},t.examen?'Examen: '+fechaBonita(t.examen):'Sin fecha de examen'),
-      el('p',{},'Vas a hacer '+Math.min(POR_RONDA,t.ejercicios.length)+' ejercicios. Puedes pedir pistas siempre que quieras.'),
+      el('p',{},'Vas a hacer '+(t.cuerpo?POR_RONDA:Math.min(POR_RONDA,t.ejercicios.length))+' ejercicios. Puedes pedir pistas siempre que quieras.'),
       el('div',{class:'fila'},el('button',{class:'btn principal',on:()=>jugar(t)},'¡Empezar!')),
       intentos.length?el('div',{},el('h3',{style:'font-size:1.1rem;margin-bottom:6px'},'Últimas veces'),
         el('ul',{class:'historial'},intentos.map(x=>el('li',{},el('span',{},fechaCorta(x.fecha)),el('span',{},x.ok+' de '+x.total+' a la primera'),estrellas(x.estrellas))))):null
@@ -235,7 +282,7 @@ function fichaTema(t){
 
 /* ---------- Ronda de ejercicios ---------- */
 function jugar(t){
-  const ronda=mezclar(t.ejercicios).slice(0,POR_RONDA);
+  const ronda=t.cuerpo?rondaCuerpo(t):mezclar(t.ejercicios).slice(0,POR_RONDA);
   let i=0,aciertos=0;
   const siguiente=()=>{i++;i<ronda.length?mostrar():final();};
   function mostrar(){
@@ -394,6 +441,160 @@ const TIPOS={
     };
   }
 };
+
+/* ===================== CUERPO HUMANO ===================== */
+const espejo=(c)=>c+'<g transform="matrix(-1 0 0 1 200 0)">'+c+'</g>';
+const parte=(id,c,doble=true)=>'<g data-parte="'+id+'">'+(doble?espejo(c):c)+'</g>';
+const hueso=(x1,y1,x2,y2,w)=>{const a='x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-linecap="round"';return '<line class="o" '+a+' stroke-width="'+(w+3)+'"/><line class="s" '+a+' stroke-width="'+w+'"/>';};
+const hitL=(x1,y1,x2,y2,w)=>'<line class="hit" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const DEC='fill="#f3ead3" stroke="#5b4a3a" stroke-width="1.4"';
+
+function svgEsqueleto(){
+  let costillas='';
+  for(let i=0;i<7;i++){const y=102+i*7.5;const d='M95 '+y+' C82 '+(y-4)+' 70 '+y+' 71 '+(y+9);costillas+='<path class="o" d="'+d+'" stroke-width="5" stroke-linecap="round"/><path class="s" d="'+d+'" stroke-width="2.8" stroke-linecap="round"/>';}
+  let lumbar='';for(let i=0;i<6;i++)lumbar+='<rect class="f" x="95" y="'+(146+i*6.6)+'" width="10" height="5.6" rx="2"/>';
+  const dedos='<path d="M45 240 l-3 12 M50 244 l-1 14 M55 244 l1 14 M60 240 l3 11" stroke="#5b4a3a" stroke-width="3.2" stroke-linecap="round"/><path d="M45 240 l-3 12 M50 244 l-1 14 M55 244 l1 14 M60 240 l3 11" stroke="#f3ead3" stroke-width="1.6" stroke-linecap="round"/>';
+  return ''
+  +espejo('<ellipse cx="52" cy="236" rx="8" ry="9" '+DEC+'/>'+dedos)
+  +espejo('<path d="M73 370 Q72 384 66 386 L92 386 Q95 378 91 370 Z" '+DEC+'/>')
+  +parte('columna','<rect class="f" x="95" y="74" width="10" height="5" rx="2"/><rect class="f" x="95" y="80" width="10" height="5" rx="2"/><rect class="f" x="95" y="86" width="10" height="5" rx="2"/>'+lumbar+'<rect class="hit" x="89" y="72" width="22" height="21"/><rect class="hit" x="89" y="144" width="22" height="42"/>',false)
+  +parte('humero',hueso(66,106,58,160,7)+'<circle class="f" cx="66" cy="103" r="5"/>'+hitL(63,116,58,162,16))
+  +parte('omoplato','<path class="f" d="M57 93 L82 95 L65 116 Z"/><path class="hit" d="M53 89 L86 92 L64 121 Z"/>')
+  +parte('costillas',costillas+'<path class="hit" d="M72 101 L94 97 L94 160 L70 158 L70 112 Z"/>')
+  +parte('esternon','<rect class="f" x="95" y="96" width="10" height="44" rx="4"/><rect class="hit" x="90" y="94" width="20" height="48"/>',false)
+  +parte('radio',hueso(53,174,46,224,4)+hitL(53,174,46,224,11))
+  +parte('cubito',hueso(63,172,58,224,4)+hitL(63,172,58,224,11))
+  +parte('pelvis','<path class="f" d="M99 188 C86 182 70 186 72 202 C73 214 84 220 93 214 L99 204 Z"/><ellipse cx="88" cy="206" rx="4" ry="3" fill="#5b4a3a"/><path class="hit" d="M100 184 C84 178 66 184 68 203 C70 218 86 224 96 216 L100 206 Z"/>')
+  +parte('femur',hueso(88,220,83,290,8)+'<circle class="f" cx="88" cy="217" r="6"/>'+hitL(88,218,83,291,18))
+  +parte('rotula','<circle class="f" cx="83" cy="299" r="6"/><circle class="hit" cx="83" cy="299" r="9.5"/>')
+  +parte('tibia',hueso(87,309,85,364,7)+hitL(87,309,85,364,11))
+  +parte('perone',hueso(76,311,77,362,4)+hitL(76,311,77,362,9))
+  +parte('craneo','<ellipse class="f" cx="100" cy="34" rx="22" ry="25"/><ellipse cx="91" cy="34" rx="5.5" ry="6.5" fill="#5b4a3a"/><ellipse cx="109" cy="34" rx="5.5" ry="6.5" fill="#5b4a3a"/><path d="M100 42 l-3 6 h6 z" fill="#5b4a3a"/>',false)
+  +parte('maxilares','<path class="f" d="M85 52 L115 52 L113 64 Q100 75 87 64 Z"/><path d="M89 57 H111 M93 54 v6 M97 54 v6 M101 54 v6 M105 54 v6 M109 54 v5" stroke="#5b4a3a" stroke-width="1"/>',false);
+}
+function svgArticulaciones(){
+  const base=svgEsqueleto().replace(/data-parte=/g,'data-decor=');
+  const j=(cx,cy,r)=>'<circle class="j" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/><circle class="hit" cx="'+cx+'" cy="'+cy+'" r="'+(r+3)+'"/>';
+  return '<g style="pointer-events:none">'+base+'</g>'
+  +parte('cuello',j(100,84,9),false)+parte('hombro',j(65,100,8))+parte('codo',j(58,167,8))+parte('muneca',j(49,228,8))
+  +parte('cadera',j(89,216,8))+parte('rodilla',j(83,300,10))+parte('tobillo',j(81,368,8));
+}
+function svgMusculos(){
+  const M='#c75a4f',MO='#6e2620',PIEL='#f3c9a0',PELO='#7a4b2a';
+  const brazoPierna=espejo('<line x1="70" y1="102" x2="57" y2="214" stroke="'+MO+'" stroke-width="19" stroke-linecap="round"/><line x1="70" y1="102" x2="57" y2="214" stroke="'+M+'" stroke-width="16" stroke-linecap="round"/><circle cx="56" cy="225" r="8" fill="'+PIEL+'" stroke="'+MO+'" stroke-width="1.2"/>'
+    +'<line x1="89" y1="198" x2="87" y2="362" stroke="'+MO+'" stroke-width="23" stroke-linecap="round"/><line x1="89" y1="198" x2="87" y2="362" stroke="'+M+'" stroke-width="20" stroke-linecap="round"/><ellipse cx="84" cy="374" rx="11" ry="6" fill="'+PIEL+'" stroke="'+MO+'" stroke-width="1.2"/>');
+  const cuerpo=(delante)=>brazoPierna
+    +'<rect x="92" y="50" width="16" height="42" fill="'+M+'" stroke="'+MO+'" stroke-width="1.2"/>'
+    +'<path d="M70 96 Q100 84 130 96 L126 140 L123 202 L77 202 L74 140 Z" fill="'+M+'" stroke="'+MO+'" stroke-width="1.6"/>'
+    +'<circle cx="100" cy="33" r="22" fill="'+PIEL+'" stroke="'+MO+'" stroke-width="1.2"/>'
+    +(delante
+      ?'<path d="M78 30 Q80 8 100 8 Q120 8 122 30 Q112 17 100 19 Q88 17 78 30Z" fill="'+PELO+'"/><circle cx="92" cy="33" r="2.2" fill="#3b2a20"/><circle cx="108" cy="33" r="2.2" fill="#3b2a20"/><path d="M92 43 Q100 49 108 43" stroke="#3b2a20" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+      :'<path d="M78 34 Q76 8 100 8 Q124 8 122 34 Q120 52 100 50 Q80 52 78 34Z" fill="'+PELO+'"/><path d="M100 90 V198" stroke="'+MO+'" stroke-width="1.6"/><path d="M80 104 Q90 124 98 120 M120 104 Q110 124 102 120" stroke="'+MO+'" stroke-width="1.2" fill="none"/>');
+  let abs='';for(let r=0;r<3;r++)for(let c=0;c<2;c++)abs+='<rect class="f" x="'+(88+c*12.5)+'" y="'+(130+r*19)+'" width="11" height="17" rx="4"/>';
+  return '<g>'+cuerpo(true)+'</g><g transform="translate(200 0)">'+cuerpo(false)+'</g>'
+  +parte('pectorales','<path class="f" d="M100 100 C90 95 75 97 72 106 C73 122 90 127 100 121 Z"/>')
+  +parte('biceps','<ellipse class="f" cx="65" cy="130" rx="8" ry="19" transform="rotate(7 65 130)"/><ellipse class="hit" cx="65" cy="130" rx="12" ry="23" transform="rotate(7 65 130)"/>')
+  +parte('abdominales',abs+'<rect class="hit" x="85" y="127" width="30" height="62"/>',false)
+  +parte('gluteos','<ellipse class="f" cx="289" cy="206" rx="11" ry="14"/><ellipse class="f" cx="311" cy="206" rx="11" ry="14"/>',false)
+  +parte('gemelos','<ellipse class="f" cx="287" cy="316" rx="8" ry="22"/><ellipse class="f" cx="313" cy="316" rx="8" ry="22"/><ellipse class="hit" cx="287" cy="316" rx="12" ry="26"/><ellipse class="hit" cx="313" cy="316" rx="12" ry="26"/>',false);
+}
+
+const FIGURAS={
+  esqueleto:{clase:'esq',vista:'28 0 144 392',svg:svgEsqueleto,cosa:'hueso',plural:'huesos',partes:{
+    craneo:['el','cráneo'],maxilares:['los','maxilares',['maxilar']],omoplato:['el','omóplato',['omoplatos']],esternon:['el','esternón'],
+    costillas:['las','costillas',['costilla']],columna:['la','columna vertebral',['columna','vertebras','columna vertebral']],humero:['el','húmero'],
+    radio:['el','radio'],cubito:['el','cúbito'],pelvis:['la','pelvis'],femur:['el','fémur'],rotula:['la','rótula'],tibia:['la','tibia'],perone:['el','peroné']}},
+  musculos:{clase:'mus',vista:'0 0 400 392',svg:svgMusculos,cosa:'músculo',plural:'músculos',partes:{
+    pectorales:['los','pectorales',['pectoral']],biceps:['el','bíceps'],abdominales:['los','abdominales',['abdominal']],
+    gluteos:['los','glúteos',['gluteo']],gemelos:['los','gemelos',['gemelo']]}},
+  articulaciones:{clase:'esq',vista:'28 0 144 392',svg:svgArticulaciones,cosa:'articulación',plural:'articulaciones',partes:{
+    cuello:['el','cuello'],hombro:['el','hombro',['hombros']],codo:['el','codo',['codos']],muneca:['la','muñeca',['munecas']],
+    cadera:['la','cadera',['caderas']],rodilla:['la','rodilla',['rodillas']],tobillo:['el','tobillo',['tobillos']]}}
+};
+const normal=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(el|la|los|las) /,'');
+function pistaDe(nombre){
+  const n=nombre.trim(),ini=n[0].toUpperCase();
+  return n.includes(' ')?'Son dos palabras y la primera empieza por '+ini+'.':'Empieza por '+ini+' y tiene '+n.length+' letras.';
+}
+function figuraSVG(f){
+  const d=document.createElement('div');
+  d.innerHTML='<svg class="figura '+f.clase+'" viewBox="'+f.vista+'" role="img" aria-label="Dibujo del cuerpo">'+f.svg()+'</svg>';
+  return d.firstChild;
+}
+/* Caja grande para escribir (con el lápiz o el teclado de la tablet) */
+function cajaEscribir(tarjeta,validos,nombre,fin,siguiente,alAcertar){
+  let fallos=0,hecho=false;
+  const input=el('input',{class:'escribe',type:'text',autocomplete:'off',autocapitalize:'none',autocorrect:'off',spellcheck:'false',enterkeyhint:'done','aria-label':'Escribe aquí',placeholder:'Escribe aquí'});
+  const form=el('form',{},input);tarjeta.append(form);
+  const p=pie(tarjeta,{});
+  const comprobar=el('button',{class:'btn principal',type:'button'},'Comprobar');p.acciones.prepend(comprobar);
+  const ok=validos.map(normal);
+  const revisar=()=>{
+    if(hecho)return;
+    const v=normal(input.value);
+    if(!v){p.aviso.className='aviso mal';p.aviso.textContent='Escribe tu respuesta en el recuadro.';return;}
+    if(ok.includes(v)){
+      hecho=true;input.readOnly=true;comprobar.hidden=true;if(alAcertar)alAcertar();
+      p.aviso.className='aviso bien';p.aviso.textContent=al(animoBien)+' '+(/^(los|las) /.test(nombre)?'Son ':/^(el|la) /.test(nombre)?'Es ':'La palabra es: ')+nombre+'.';p.pista.textContent='';
+      fin(fallos===0);p.btnSeguir.hidden=false;p.btnSeguir.onclick=siguiente;input.blur();
+      return;
+    }
+    fallos++;tiembla(input);p.aviso.className='aviso mal';
+    if(fallos>=3){p.aviso.textContent='Se escribe así: '+nombre.replace(/^(el|la|los|las) /,'').toUpperCase()+'. Cópialo en el recuadro.';}
+    else{p.aviso.textContent=al(animoMal);p.pista.textContent='Pista: '+pistaDe(nombre.replace(/^(el|la|los|las) /,''));}
+  };
+  comprobar.onclick=revisar;form.onsubmit=e=>{e.preventDefault();revisar();};
+}
+TIPOS.cuerpo=(ej,tarjeta,fin,siguiente)=>{
+  const f=FIGURAS[ej.figura],[art,nom]=f.partes[ej.parte],completo=art+' '+nom;
+  const svg=figuraSVG(f),objetivo=svg.querySelector('[data-parte="'+ej.parte+'"]');
+  if(ej.modo==='tocar'){
+    const texto='Toca '+completo+'.';
+    tarjeta.append(el('div',{class:'fila',style:'justify-content:space-between'},el('span',{class:'titulo-ej'},'Toca en el dibujo'),botonLeer(texto)),el('p',{class:'pregunta'},texto),svg);
+    const p=pie(tarjeta,{});let fallos=0,hecho=false;
+    leer(texto);
+    svg.addEventListener('click',e=>{
+      const g=e.target.closest('[data-parte]');if(!g||hecho)return;
+      if(g===objetivo){
+        hecho=true;objetivo.classList.remove('brilla');objetivo.classList.add('bien');
+        p.aviso.className='aviso bien';p.aviso.textContent=al(animoBien)+' '+completo.charAt(0).toUpperCase()+completo.slice(1)+(art==='los'||art==='las'?' están':' está')+' aquí.';
+        fin(fallos===0);p.btnSeguir.hidden=false;p.btnSeguir.onclick=siguiente;
+      }else{
+        fallos++;g.classList.add('fallo');setTimeout(()=>g.classList.remove('fallo'),700);
+        p.aviso.className='aviso mal';
+        if(fallos>=2){objetivo.classList.add('brilla');p.aviso.textContent='Mira, es lo que brilla. Tócalo.';}
+        else p.aviso.textContent='Ahí no. Prueba otra vez.';
+      }
+    });
+  }else{
+    svg.classList.add('foco');objetivo.classList.add('brilla');
+    const preg='¿Cómo se llama '+(f.cosa==='articulación'?'la articulación':'el '+f.cosa)+' que brilla?';
+    tarjeta.append(el('div',{class:'fila',style:'justify-content:space-between'},el('span',{class:'titulo-ej'},'Escribe el nombre'),botonLeer(preg)),el('p',{class:'pregunta'},preg),svg);
+    cajaEscribir(tarjeta,[nom,...(f.partes[ej.parte][2]||[])],completo,fin,siguiente,()=>{objetivo.classList.remove('brilla');objetivo.classList.add('bien');});
+  }
+};
+TIPOS.hueco=(ej,tarjeta,fin,siguiente)=>{
+  tarjeta.append(el('div',{class:'fila',style:'justify-content:space-between'},el('span',{class:'titulo-ej'},'Completa la frase'),botonLeer(ej.q.replace(/___/g,'…'))),el('p',{class:'pregunta'},...textoConHueco(ej.q)));
+  cajaEscribir(tarjeta,ej.ok,ej.ok[0],fin,siguiente);
+};
+function rondaCuerpo(t){
+  const partes=Object.keys(FIGURAS[t.cuerpo].partes);
+  const listas={tocar:mezclar(partes),escribir:mezclar(partes)},pos={tocar:0,escribir:0};
+  const empieza=Math.random()<.5?'tocar':'escribir',otro=empieza==='tocar'?'escribir':'tocar';
+  const ronda=[];let previa='';
+  for(let k=0;k<8;k++){
+    const modo=k%2?otro:empieza,l=listas[modo];
+    if(pos[modo]>=l.length){listas[modo]=mezclar(partes);pos[modo]=0;}
+    const L=listas[modo];
+    if(L[pos[modo]]===previa&&pos[modo]+1<L.length)[L[pos[modo]],L[pos[modo]+1]]=[L[pos[modo]+1],L[pos[modo]]];
+    previa=L[pos[modo]++];
+    ronda.push({t:'cuerpo',figura:t.cuerpo,parte:previa,modo});
+  }
+  const huecos=mezclar(t.ejercicios).slice(0,2);
+  if(huecos[0])ronda.splice(3,0,huecos[0]);
+  if(huecos[1])ronda.splice(7,0,huecos[1]);
+  return ronda;
+}
 
 portada();
 </script>
