@@ -531,7 +531,7 @@ function svgEsqueleto(){
   let costillas='';
   for(let i=0;i<7;i++){const y=102+i*7.5;const d='M95 '+y+' C82 '+(y-4)+' 70 '+y+' 71 '+(y+9);costillas+='<path class="o" d="'+d+'" stroke-width="5" stroke-linecap="round"/><path class="s" d="'+d+'" stroke-width="2.8" stroke-linecap="round"/>';}
   let lumbar='';for(let i=0;i<6;i++)lumbar+='<rect class="f" x="95" y="'+(146+i*6.6)+'" width="10" height="5.6" rx="2"/>';
-  const dedos='<path d="M45 240 l-3 12 M50 244 l-1 14 M55 244 l1 14 M60 240 l3 11" stroke="#5b4a3a" stroke-width="3.2" stroke-linecap="round"/><path d="M45 240 l-3 12 M50 244 l-1 14 M55 244 l1 14 M60 240 l3 11" stroke="#f3ead3" stroke-width="1.6" stroke-linecap="round"/>';
+  const dedos='<path d="M45 240 l-3 12 M50 244 l-1 14 M55 244 l1 14 M59 233 l7 8" stroke="#5b4a3a" stroke-width="3.2" stroke-linecap="round"/><path d="M45 240 l-3 12 M50 244 l-1 14 M55 244 l1 14 M59 233 l7 8" stroke="#f3ead3" stroke-width="1.6" stroke-linecap="round"/>';
   return ''
   +espejo('<ellipse cx="52" cy="236" rx="8" ry="9" '+DEC+'/>'+dedos)
   +espejo('<path d="M73 370 Q72 384 66 386 L92 386 Q95 378 91 370 Z" '+DEC+'/>')
@@ -540,8 +540,8 @@ function svgEsqueleto(){
   +parte('omoplato','<path class="f" d="M57 93 L82 95 L65 116 Z"/><path class="hit" d="M53 89 L86 92 L64 121 Z"/>')
   +parte('costillas',costillas+'<path class="hit" d="M72 101 L94 97 L94 160 L70 158 L70 112 Z"/>')
   +parte('esternon','<rect class="f" x="95" y="96" width="10" height="44" rx="4"/><rect class="hit" x="90" y="94" width="20" height="48"/>',false)
-  +parte('radio',hueso(53,174,46,224,4)+hitL(53,174,46,224,11))
-  +parte('cubito',hueso(63,172,58,224,4)+hitL(63,172,58,224,11))
+  +parte('radio',hueso(63,172,58,224,4)+hitL(63,172,58,224,11))
+  +parte('cubito',hueso(53,174,46,224,4)+hitL(53,174,46,224,11))
   +parte('pelvis','<path class="f" d="M99 188 C86 182 70 186 72 202 C73 214 84 220 93 214 L99 204 Z"/><ellipse cx="88" cy="206" rx="4" ry="3" fill="#5b4a3a"/><path class="hit" d="M100 184 C84 178 66 184 68 203 C70 218 86 224 96 216 L100 206 Z"/>')
   +parte('femur',hueso(88,220,83,290,8)+'<circle class="f" cx="88" cy="217" r="6"/>'+hitL(88,218,83,291,18))
   +parte('rotula','<circle class="f" cx="83" cy="299" r="6"/><circle class="hit" cx="83" cy="299" r="9.5"/>')
