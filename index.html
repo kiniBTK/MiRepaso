@@ -120,6 +120,19 @@ button:focus-visible{outline:4px solid var(--foco);outline-offset:3px}
 .pantalla{font:700 2.4rem/1 var(--titulo);border:3px solid #c9cdf0;border-radius:18px;padding:12px 18px;min-height:70px;min-width:8rem;background:var(--blanco);font-variant-numeric:tabular-nums;display:flex;align-items:center}
 .teclado{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:440px}
 .teclado button{min-height:60px;border:3px solid var(--linea);border-radius:16px;background:var(--blanco);font:700 1.6rem/1 var(--titulo);color:var(--tinta);box-shadow:0 2px 0 #e3e5f3}
+/* Cuenta en vertical (problemas) */
+.cuenta{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;margin-top:8px}
+.vertical{--celda:64px;display:grid;gap:4px 6px;justify-items:center;align-items:center;font:700 2.6rem/1.15 var(--titulo);font-variant-numeric:tabular-nums;color:var(--tinta)}
+.vertical .num{width:var(--celda);text-align:center}
+.vertical .signo{color:var(--accion)}
+.col-nombre{font:800 1rem var(--ui);color:var(--suave);border-radius:8px;padding:0 8px}
+.col-nombre.activa{background:var(--accion);color:#fff}
+.raya{grid-column:1/-1;justify-self:stretch;height:5px;border-radius:3px;background:var(--tinta);margin:2px 0 6px}
+.cifra{width:var(--celda);height:78px;border:3px dashed #a9b0f0;border-radius:16px;background:var(--blanco);font:inherit;color:var(--tinta);padding:0}
+.cifra.activa{border:3px solid var(--accion);background:#eef0ff;box-shadow:0 0 0 4px #5b6cff33}
+.cifra.bien{border:3px solid var(--bien);background:var(--bien-fondo);color:var(--bien)}
+.cuenta-teclas{flex:1 1 300px;max-width:400px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cuenta-teclas .teclado{width:100%}
 .aviso{padding:14px 16px;border-radius:16px;font-size:1.15rem}
 .aviso:empty{display:none}
 .aviso.pista{background:var(--pista)}
@@ -418,6 +431,39 @@ function teclado(max=4,oculto=false){
     valor:()=>valor,bloquear:()=>t.querySelectorAll('button').forEach(b=>b.disabled=true)};
 }
 
+/* Cuenta en vertical: un número encima del otro y el resultado por columnas.
+   Se escribe desde las unidades hacia la izquierda; se puede tocar una casilla para cambiarla. */
+function cuentaVertical(a,b,resultado){
+  const n=Math.max(String(a).length,String(b).length,String(resultado).length);
+  const LETRA=['U','D','C','UM'],NOMBRE=['unidades','decenas','centenas','unidades de millar'];
+  const cifras=Array(n).fill('');
+  let activa=n-1,bloqueado=false;
+  const etiquetas=cifras.map((_,i)=>el('span',{class:'col-nombre','aria-hidden':'true'},LETRA[n-1-i]));
+  const numero=v=>[...String(v).padStart(n,' ')].map(c=>el('span',{class:'num'},c.trim()));
+  const signo=el('span',{class:'num signo'},'?');
+  const casillas=cifras.map((_,i)=>el('button',{type:'button',class:'cifra','aria-label':'Resultado, '+NOMBRE[n-1-i],on:()=>{if(!bloqueado){activa=i;pon();}}}));
+  const pon=()=>{
+    casillas.forEach((c,i)=>{c.textContent=cifras[i];c.classList.toggle('activa',!bloqueado&&i===activa);});
+    etiquetas.forEach((e,i)=>e.classList.toggle('activa',!bloqueado&&i===activa));
+  };
+  const tabla=el('div',{class:'vertical',style:'grid-template-columns:repeat('+(n+1)+',var(--celda))'},
+    el('span'),etiquetas,el('span'),numero(a),signo,numero(b),el('span',{class:'raya'}),el('span'),casillas);
+  const teclas=el('div',{class:'teclado'},['1','2','3','4','5','6','7','8','9','0'].map(d=>el('button',{type:'button',on:()=>{
+    if(bloqueado)return;cifras[activa]=d;if(activa>0)activa--;pon();}},d)));
+  const borrar=el('button',{type:'button',class:'btn',on:()=>{
+    if(bloqueado)return;if(!cifras[activa]&&activa<n-1)activa++;cifras[activa]='';pon();}},'⌫ Borrar');
+  pon();
+  return {
+    nodo:el('div',{class:'cuenta'},tabla,el('div',{class:'cuenta-teclas'},teclas,borrar)),
+    signo:op=>{signo.textContent=op;},
+    // '' si no hay nada; null si falta una cifra en medio
+    valor:()=>{const i=cifras.findIndex(c=>c!=='');if(i<0)return '';const r=cifras.slice(i);return r.includes('')?null:r.join('');},
+    tiembla:()=>tiembla(tabla),
+    bloquear:()=>{bloqueado=true;casillas.forEach(c=>{c.disabled=true;c.classList.add('bien');});
+      teclas.querySelectorAll('button').forEach(x=>x.disabled=true);borrar.disabled=true;pon();}
+  };
+}
+
 const TIPOS={
   test(ej,tarjeta,fin,siguiente,opciones){
     let fallos=0;
@@ -496,9 +542,9 @@ const TIPOS={
       return el('div',{class:'grupo'},el('h3',{},titulo),c);
     };
     if(ej.tipo)tarjeta.append(grupo('1. ¿Faltan o sobran?',[['Faltan','Faltan'],['Sobran','Sobran']],v=>tipo=v));
-    tarjeta.append(grupo((ej.tipo?'2. ':'1. ')+'¿Qué operación necesitas?',[['+','Sumar: '+ej.a+' + '+ej.b],['−','Restar: '+ej.a+' − '+ej.b]],v=>op=v));
-    const tk=teclado();
-    tarjeta.append(el('div',{class:'grupo'},el('h3',{},(ej.tipo?'3. ':'2. ')+'Tu resultado'),tk.nodo));
+    const cuenta=cuentaVertical(ej.a,ej.b,resultado);
+    tarjeta.append(grupo((ej.tipo?'2. ':'1. ')+'¿Qué operación necesitas?',[['+','Sumar: '+ej.a+' + '+ej.b],['−','Restar: '+ej.a+' − '+ej.b]],v=>{op=v;cuenta.signo(v);}));
+    tarjeta.append(el('div',{class:'grupo'},el('h3',{},(ej.tipo?'3. ':'2. ')+'Haz la cuenta. Empieza por las unidades.'),cuenta.nodo));
     const p=pie(tarjeta,ej);
     const comprobar=el('button',{class:'btn principal'},'Comprobar');p.acciones.prepend(comprobar);
     comprobar.onclick=()=>{
@@ -507,13 +553,15 @@ const TIPOS={
       else if(ej.tipo&&tipo!==ej.tipo)m='Compara lo que tienes con lo que necesitas o usas.';
       else if(!op)m='Elige sumar o restar.';
       else if(op!==ej.op)m='Revisa la operación. Puedes pedir una pista.';
-      else if(!tk.valor())m='Escribe el resultado con los números.';
-      else if(Number(tk.valor())!==resultado)m='La operación es correcta. Revisa la cuenta.';
+      else if(cuenta.valor()==='')m='Escribe el resultado debajo de la raya.';
+      else if(cuenta.valor()===null)m='Escribe la cifra que falta en el resultado.';
+      else if(Number(cuenta.valor())!==resultado)m='La operación es correcta. Revisa la cuenta.';
       if(m){
         if(!(m.startsWith('Elige')||m.startsWith('Escribe')))fallos++;
+        if(m.startsWith('La operación'))cuenta.tiembla();
         p.aviso.className='aviso mal';p.aviso.textContent=m;return;
       }
-      tk.bloquear();tarjeta.querySelectorAll('.opciones button').forEach(b=>b.disabled=true);comprobar.hidden=true;
+      cuenta.bloquear();tarjeta.querySelectorAll('.opciones button').forEach(b=>b.disabled=true);comprobar.hidden=true;
       p.aviso.className='aviso bien';p.aviso.textContent='¡Correcto! '+ej.a+' '+ej.op+' '+ej.b+' = '+resultado+'. '+ej.solucion;
       if(p.btnPista)p.btnPista.hidden=true;fin(fallos===0);p.btnSeguir.hidden=false;p.btnSeguir.onclick=siguiente;
     };
