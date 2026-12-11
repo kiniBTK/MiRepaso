@@ -1,22 +1,19 @@
 # Mi repaso
 
-App de repaso escolar para 2º de primaria. HTML sin dependencias, con temas por asignatura y fecha de examen.
+App de repaso escolar para 2º de primaria. Temas por asignatura y fecha de examen, con ejercicios de tocar, escribir, elegir y problemas.
+
+Web: https://kinibtk.github.io/MiRepaso/
 
 ## Archivos
 
-- `artifact.html`: versión publicada como app privada en Claude. Es la que se usa en la tablet. No lleva `<html>`, `<head>` ni `<body>` porque Claude los añade al publicar.
-- `REPASO.html`: la misma app como archivo suelto, para abrirla en un navegador del ordenador. Es la copia de respaldo.
+- `temas.js`: **los contenidos**. Es el único archivo que hay que tocar para añadir temas. El formato de cada tipo de ejercicio está explicado al principio.
+- `index.html`: la app. No hace falta tocarla para añadir temas.
+- `artifact.html`: versión antigua publicada en Claude. Se deja de actualizar.
 
-## Añadir temas
+## Añadir un tema
 
-Los contenidos están en el bloque `const TEMAS=[...]` del propio HTML. Cada tema lleva `id`, `asignatura`, `titulo`, `examen` (AAAA-MM-DD o `null`), `anadido` y `ejercicios`.
-
-Tipos de ejercicio: `test`, `vf`, `parejas`, `numero` y `problema`. El formato de cada uno está comentado al principio del script.
-
-## Dónde se usa
-
-App privada en Claude: https://claude.ai/artifact/QQMmeM6s4pJJvgcQsqWWjP. Para actualizarla, se publica `artifact.html` en ese mismo enlace.
+Copia un tema de `temas.js` y cambia `id` (único), `asignatura`, `titulo`, `examen` (AAAA-MM-DD o `null`), `anadido` y `ejercicios`. Al subir el cambio a `main`, la web se actualiza en un par de minutos.
 
 ## Privacidad
 
-Sin nombre ni fotos de la niña. Solo el texto de los ejercicios. El progreso se guarda en el navegador de la tablet (localStorage).
+El repo es público. Nunca subir fotos de las fichas, nombres ni datos de la niña. El progreso se guarda en el navegador (y más adelante, con usuario, en Supabase; la clave secreta nunca va aquí).
