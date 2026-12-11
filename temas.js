@@ -31,7 +31,7 @@ const TEMAS=[
    {t:'problema',titulo:'La carrera del cole',historia:'En una carrera, 57 personas del cole ya han cruzado la meta y 126 siguen corriendo.',q:'¿Cuántas personas del cole participan en total?',a:126,b:57,op:'+',pista:'Cuenta a quienes siguen corriendo y también a quienes ya han terminado.',solucion:'Participan 183 personas.'}
   ]
 },{
-  id:'nat-huesos',asignatura:'naturales',titulo:'Los huesos',examen:null,anadido:'2026-12-09',cuerpo:'esqueleto',
+  id:'nat-huesos',asignatura:'naturales',titulo:'Los huesos',examen:'2026-12-11',anadido:'2026-12-09',cuerpo:'esqueleto',
   ejercicios:[
    {t:'hueco',q:'En el interior de nuestro cuerpo se encuentran los ___.',ok:['huesos']},
    {t:'hueco',q:'Los huesos son rígidos y ___.',ok:['duros']},
@@ -41,7 +41,7 @@ const TEMAS=[
    {t:'hueco',q:'El esqueleto protege el cerebro y el ___.',ok:['corazon']}
   ]
 },{
-  id:'nat-musculos',asignatura:'naturales',titulo:'Los músculos',examen:null,anadido:'2026-12-09',cuerpo:'musculos',
+  id:'nat-musculos',asignatura:'naturales',titulo:'Los músculos',examen:'2026-12-11',anadido:'2026-12-09',cuerpo:'musculos',
   ejercicios:[
    {t:'hueco',q:'Los músculos se encuentran bajo la ___.',ok:['piel']},
    {t:'hueco',q:'Los músculos recubren el esqueleto y dan ___ a nuestro cuerpo.',ok:['forma']},
@@ -51,7 +51,7 @@ const TEMAS=[
    {t:'hueco',q:'Los músculos de la ___ nos dejan hacer muecas.',ok:['cara']}
   ]
 },{
-  id:'nat-articulaciones',asignatura:'naturales',titulo:'Las articulaciones',examen:null,anadido:'2026-12-09',cuerpo:'articulaciones',
+  id:'nat-articulaciones',asignatura:'naturales',titulo:'Las articulaciones',examen:'2026-12-11',anadido:'2026-12-09',cuerpo:'articulaciones',
   ejercicios:[
    {t:'hueco',q:'Las articulaciones son lugares donde se unen dos o más ___.',ok:['huesos']},
    {t:'hueco',q:'Las articulaciones nos permiten ___.',ok:['movernos','doblarnos','mover','doblar']},
